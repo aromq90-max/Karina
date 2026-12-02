@@ -508,8 +508,15 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Si subes este archivo a GitHub Pages, puedes pegar aquí tu objeto firebaseConfig de Firebase Console:
-    const GITHUB_FIREBASE_CONFIG = null;
+    // Configuración real conectada a tu proyecto Firebase (adviento-karina) para GitHub Pages
+    const GITHUB_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDP13A6TbLsL_253J3yj7XZxZoIo_xR7sc",
+      authDomain: "adviento-karina.firebaseapp.com",
+      projectId: "adviento-karina",
+      storageBucket: "adviento-karina.firebasestorage.app",
+      messagingSenderId: "82682873346",
+      appId: "1:82682873346:web:f453be6a5b6afed56cc91b"
+    };
     const LOCAL_VISITS_KEY = 'adviento_arom_karina_visits_fallback_v1';
 
     let db = null;
@@ -523,17 +530,24 @@
     function detectDeviceInfo() {
       const ua = navigator.userAgent || '';
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-      const deviceType = isMobile ? 'Móvil' : 'PC';
+      let deviceType = isMobile ? 'Móvil' : 'PC';
+      if (/iPhone/i.test(ua)) deviceType = 'iPhone';
+      else if (/iPad/i.test(ua)) deviceType = 'iPad';
+      else if (/Android/i.test(ua)) deviceType = 'Android';
+      else if (/Windows/i.test(ua)) deviceType = 'Windows PC';
+      else if (/Macintosh/i.test(ua)) deviceType = 'Mac';
 
       let browser = 'Navegador';
-      if (ua.includes('WhatsApp')) browser = 'WhatsApp WebView';
-      else if (ua.includes('Instagram')) browser = 'Instagram App';
+      if (ua.includes('WhatsApp')) browser = 'WhatsApp';
+      else if (ua.includes('Instagram')) browser = 'Instagram';
+      else if (ua.includes('FBAN') || ua.includes('FBAV')) browser = 'Facebook';
       else if (ua.includes('Edg/')) browser = 'Edge';
       else if (ua.includes('Chrome/') && !ua.includes('Edg/')) browser = 'Chrome';
       else if (ua.includes('Safari/') && !ua.includes('Chrome/')) browser = 'Safari';
       else if (ua.includes('Firefox/')) browser = 'Firefox';
 
-      return { deviceType, browser };
+      const screenRes = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+      return { deviceType, browser, screenRes };
     }
 
     function formatLimaTimestamp(dateObj = new Date()) {
@@ -632,7 +646,7 @@
     }
 
     async function recordSilentEvent(eventType, dayNumber = null) {
-      const { deviceType, browser } = detectDeviceInfo();
+      const { deviceType, browser, screenRes } = detectDeviceInfo();
       const now = new Date();
       const payload = {
         tipo: eventType,
@@ -641,6 +655,7 @@
         timestampMs: now.getTime(),
         dispositivo: deviceType,
         navegador: browser,
+        pantalla: screenRes,
         uid: currentUser ? currentUser.uid : 'local_device'
       };
 
@@ -679,6 +694,7 @@
         const titleText = isBox
           ? `Abrió la Cajita #${item.dia}`
           : 'Ingresó al calendario';
+        const screenTag = item.pantalla ? ` · ${item.pantalla}` : '';
 
         return `
           <div class="bg-black/40 border border-amber-200/15 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -692,7 +708,7 @@
               </div>
             </div>
             <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-200/10 border border-amber-200/20 text-amber-200/85 shrink-0">
-              ${item.dispositivo} · ${item.navegador}
+              ${item.dispositivo} · ${item.navegador}${screenTag}
             </span>
           </div>
         `;
