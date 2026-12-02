@@ -477,25 +477,47 @@
       </div>
 
       <div class="touch-scroll-pane p-4 sm:p-5 overflow-y-auto space-y-4">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-black/45 border border-amber-200/20 rounded-2xl p-3 text-center">
-            <p class="text-[10px] uppercase tracking-wider text-amber-200/60">Ingresos totales</p>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-black/45 border border-amber-200/20 rounded-2xl p-2.5 text-center">
+            <p class="text-[9.5px] uppercase tracking-wider text-amber-200/60">Ingresos</p>
             <p id="stat-total-visits" class="font-serif-luxury text-2xl font-bold text-amber-200 mt-0.5">0</p>
           </div>
-          <div class="bg-black/45 border border-amber-200/20 rounded-2xl p-3 text-center flex flex-col justify-center">
-            <p class="text-[10px] uppercase tracking-wider text-amber-200/60">Último acceso</p>
-            <p id="stat-last-visit" class="text-[11px] font-medium text-amber-100/90 mt-1 leading-tight">Sin registros aún</p>
+          <div class="bg-black/45 border border-amber-200/20 rounded-2xl p-2.5 text-center">
+            <p class="text-[9.5px] uppercase tracking-wider text-amber-200/60">Equipos únicos</p>
+            <p id="stat-unique-devices" class="font-serif-luxury text-2xl font-bold text-emerald-300 mt-0.5">0</p>
+          </div>
+          <div class="bg-black/45 border border-amber-200/20 rounded-2xl p-2.5 text-center">
+            <p class="text-[9.5px] uppercase tracking-wider text-amber-200/60">Cajas abiertas</p>
+            <p id="stat-boxes-opened" class="font-serif-luxury text-2xl font-bold text-rose-300 mt-0.5">0</p>
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-1">
-          <span class="text-xs font-semibold text-amber-200/85">Historial cronológico (Hora Perú)</span>
-          <button id="btn-clear-visit-logs" class="text-[11px] px-2.5 py-1 rounded-lg bg-rose-900/50 hover:bg-rose-800/70 border border-rose-300/25 text-rose-200 transition-colors">
+        <!-- Desglose todo-en-uno de dispositivos y último acceso -->
+        <div class="bg-black/40 border border-amber-200/15 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-amber-200/70">Último acceso:</span>
+            <span id="stat-last-visit" class="font-medium text-amber-100 text-right">Sin registros aún</span>
+          </div>
+          <div id="device-breakdown-badges" class="flex flex-wrap gap-1.5 pt-1 border-t border-amber-200/10">
+            <span class="text-[10px] text-amber-100/50">Esperando conexiones...</span>
+          </div>
+        </div>
+
+        <!-- Filtros rápidos todo-en-uno -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div class="flex items-center gap-1 flex-wrap" id="visit-filter-pills">
+            <button data-filter="all" class="visit-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-amber-200/25 border border-amber-200/45 text-amber-100">Todos</button>
+            <button data-filter="mobile" class="visit-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/5 border border-amber-200/15 text-amber-200/70">📱 Celular</button>
+            <button data-filter="laptop_pc" class="visit-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/5 border border-amber-200/15 text-amber-200/70">💻 Laptop / PC</button>
+            <button data-filter="boxes" class="visit-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/5 border border-amber-200/15 text-amber-200/70">🎁 Cajas</button>
+          </div>
+
+          <button id="btn-clear-visit-logs" class="text-[10.5px] px-2.5 py-1 rounded-lg bg-rose-900/50 hover:bg-rose-800/70 border border-rose-300/25 text-rose-200 transition-colors">
             Limpiar pruebas
           </button>
         </div>
 
-        <div id="visit-logs-list" class="space-y-2 max-h-[42dvh] overflow-y-auto touch-scroll-pane pr-1">
+        <div id="visit-logs-list" class="space-y-2 max-h-[38dvh] overflow-y-auto touch-scroll-pane pr-1">
           <p class="text-xs text-amber-100/50 text-center py-6">Cargando registros...</p>
         </div>
       </div>
@@ -526,16 +548,69 @@
     let cachedVisitLogs = [];
     let isAdminInspectorOpen = false;
     let usingCloudDb = false;
+    let currentVisitFilter = 'all';
+
+    function getPersistentDeviceFingerprint() {
+      const FP_KEY = 'adviento_arom_karina_device_fp_v1';
+      try {
+        let fp = localStorage.getItem(FP_KEY);
+        if (!fp) {
+          fp = 'dev_' + Math.random().toString(36).slice(2, 8).toUpperCase();
+          localStorage.setItem(FP_KEY, fp);
+        }
+        return fp;
+      } catch (e) {
+        return 'dev_' + (navigator.userAgent.length % 999);
+      }
+    }
 
     function detectDeviceInfo() {
       const ua = navigator.userAgent || '';
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-      let deviceType = isMobile ? 'Móvil' : 'PC';
-      if (/iPhone/i.test(ua)) deviceType = 'iPhone';
-      else if (/iPad/i.test(ua)) deviceType = 'iPad';
-      else if (/Android/i.test(ua)) deviceType = 'Android';
-      else if (/Windows/i.test(ua)) deviceType = 'Windows PC';
-      else if (/Macintosh/i.test(ua)) deviceType = 'Mac';
+      const isIPad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+      const isMobile = !isIPad && !isAndroidTablet && /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+
+      const sw = window.screen?.width || 0;
+      const sh = window.screen?.height || 0;
+      const maxDim = Math.max(sw, sh);
+
+      let category = 'laptop_pc';
+      let deviceType = 'PC Escritorio';
+      let icon = 'fa-desktop';
+
+      if (isIPad || isAndroidTablet) {
+        category = 'tablet';
+        deviceType = isIPad ? 'iPad / Tablet' : 'Tablet Android';
+        icon = 'fa-tablet-screen-button';
+      } else if (isMobile) {
+        category = 'mobile';
+        icon = 'fa-mobile-screen-button';
+        if (/iPhone/i.test(ua)) deviceType = 'Celular iPhone';
+        else if (/Android/i.test(ua)) {
+          const modelMatch = ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
+          const rawModel = modelMatch && modelMatch[1] ? modelMatch[1].replace(/Build\/.*/i, '').trim() : '';
+          deviceType = rawModel && rawModel.length <= 22 ? `Celular (${rawModel})` : 'Celular Android';
+        } else {
+          deviceType = 'Celular';
+        }
+      } else {
+        // Distinguir Laptop vs PC Escritorio según tamaño de pantalla y plataforma
+        const isMac = /Macintosh/i.test(ua);
+        const isLaptopScreen = maxDim > 0 && maxDim <= 1728;
+        if (isMac) {
+          deviceType = isLaptopScreen ? 'Laptop MacBook' : 'Mac Escritorio';
+          icon = isLaptopScreen ? 'fa-laptop' : 'fa-desktop';
+        } else if (/Windows/i.test(ua)) {
+          deviceType = isLaptopScreen ? 'Laptop Windows' : 'PC Escritorio';
+          icon = isLaptopScreen ? 'fa-laptop' : 'fa-desktop';
+        } else if (/Linux/i.test(ua)) {
+          deviceType = isLaptopScreen ? 'Laptop Linux' : 'PC Linux';
+          icon = isLaptopScreen ? 'fa-laptop' : 'fa-desktop';
+        } else {
+          deviceType = 'Laptop / PC';
+          icon = 'fa-laptop';
+        }
+      }
 
       let browser = 'Navegador';
       if (ua.includes('WhatsApp')) browser = 'WhatsApp';
@@ -546,8 +621,9 @@
       else if (ua.includes('Safari/') && !ua.includes('Chrome/')) browser = 'Safari';
       else if (ua.includes('Firefox/')) browser = 'Firefox';
 
-      const screenRes = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
-      return { deviceType, browser, screenRes };
+      const screenRes = `${sw}x${sh}`;
+      const deviceId = getPersistentDeviceFingerprint();
+      return { category, deviceType, icon, browser, screenRes, deviceId };
     }
 
     function formatLimaTimestamp(dateObj = new Date()) {
@@ -646,17 +722,20 @@
     }
 
     async function recordSilentEvent(eventType, dayNumber = null) {
-      const { deviceType, browser, screenRes } = detectDeviceInfo();
+      const { category, deviceType, icon, browser, screenRes, deviceId } = detectDeviceInfo();
       const now = new Date();
       const payload = {
         tipo: eventType,
         dia: dayNumber,
         fechaLima: formatLimaTimestamp(now),
         timestampMs: now.getTime(),
+        categoria: category,
         dispositivo: deviceType,
+        icono: icon,
         navegador: browser,
         pantalla: screenRes,
-        uid: currentUser ? currentUser.uid : 'local_device'
+        deviceId: deviceId,
+        uid: currentUser ? currentUser.uid : deviceId
       };
 
       if (usingCloudDb && currentUser && logsCollectionRef) {
@@ -673,11 +752,43 @@
     function renderSecretVisitLogs() {
       const listEl = document.getElementById('visit-logs-list');
       const totalEl = document.getElementById('stat-total-visits');
+      const uniqueEl = document.getElementById('stat-unique-devices');
+      const boxesEl = document.getElementById('stat-boxes-opened');
       const lastEl = document.getElementById('stat-last-visit');
+      const breakdownEl = document.getElementById('device-breakdown-badges');
       if (!listEl || !totalEl || !lastEl) return;
 
       const pageEntries = cachedVisitLogs.filter(x => x.tipo === 'ingreso_pagina');
+      const boxEntries = cachedVisitLogs.filter(x => x.tipo === 'caja_abierta');
       totalEl.textContent = String(pageEntries.length);
+      if (boxesEl) boxesEl.textContent = String(boxEntries.length);
+
+      // Mapear cada dispositivo único como Equipo #1, Equipo #2 en orden de aparición
+      const deviceOrderMap = new Map();
+      const orderedChronological = [...cachedVisitLogs].reverse();
+      orderedChronological.forEach((item) => {
+        const key = item.deviceId || item.uid || `${item.dispositivo}_${item.pantalla || ''}`;
+        if (!deviceOrderMap.has(key)) {
+          deviceOrderMap.set(key, {
+            num: deviceOrderMap.size + 1,
+            label: item.dispositivo || 'Equipo',
+            category: item.categoria || ((item.dispositivo || '').toLowerCase().includes('celular') || (item.dispositivo || '').toLowerCase().includes('iphone') || (item.dispositivo || '').toLowerCase().includes('android') ? 'mobile' : 'laptop_pc')
+          });
+        }
+      });
+
+      if (uniqueEl) uniqueEl.textContent = String(deviceOrderMap.size);
+
+      if (breakdownEl) {
+        if (deviceOrderMap.size === 0) {
+          breakdownEl.innerHTML = '<span class="text-[10px] text-amber-100/50">Esperando conexiones...</span>';
+        } else {
+          breakdownEl.innerHTML = Array.from(deviceOrderMap.values()).map((dev) => {
+            const emoji = dev.category === 'mobile' ? '📱' : (dev.category === 'tablet' ? '📲' : '💻');
+            return `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-200/12 border border-amber-200/25 text-amber-100 font-medium">${emoji} Equipo #${dev.num}: ${dev.label}</span>`;
+          }).join('');
+        }
+      }
 
       if (cachedVisitLogs.length === 0) {
         lastEl.textContent = 'Sin registros aún';
@@ -686,28 +797,44 @@
       }
 
       const latest = cachedVisitLogs[0];
-      lastEl.textContent = `${latest.fechaLima} (${latest.dispositivo})`;
+      lastEl.textContent = `${latest.fechaLima} · ${latest.dispositivo}`;
 
-      listEl.innerHTML = cachedVisitLogs.map((item) => {
+      const filteredLogs = cachedVisitLogs.filter((item) => {
+        if (currentVisitFilter === 'all') return true;
+        if (currentVisitFilter === 'boxes') return item.tipo === 'caja_abierta';
+        const cat = item.categoria || ((item.dispositivo || '').toLowerCase().includes('celular') || (item.dispositivo || '').toLowerCase().includes('iphone') || (item.dispositivo || '').toLowerCase().includes('android') ? 'mobile' : 'laptop_pc');
+        if (currentVisitFilter === 'mobile') return cat === 'mobile' || cat === 'tablet';
+        if (currentVisitFilter === 'laptop_pc') return cat === 'laptop_pc';
+        return true;
+      });
+
+      if (filteredLogs.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-amber-100/50 text-center py-6">No hay registros en esta categoría.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filteredLogs.map((item) => {
         const isBox = item.tipo === 'caja_abierta';
-        const badgeIcon = isBox ? 'fa-gift text-amber-300' : 'fa-door-open text-emerald-300';
+        const key = item.deviceId || item.uid || `${item.dispositivo}_${item.pantalla || ''}`;
+        const devInfo = deviceOrderMap.get(key) || { num: 1 };
+        const badgeIcon = isBox ? 'fa-gift text-amber-300' : `${item.icono || 'fa-door-open'} text-emerald-300`;
         const titleText = isBox
-          ? `Abrió la Cajita #${item.dia}`
-          : 'Ingresó al calendario';
+          ? `Equipo #${devInfo.num} · Abrió Cajita #${item.dia}`
+          : `Equipo #${devInfo.num} · Ingresó al calendario`;
         const screenTag = item.pantalla ? ` · ${item.pantalla}` : '';
 
         return `
-          <div class="bg-black/40 border border-amber-200/15 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="bg-black/45 border border-amber-200/15 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center shrink-0 text-xs">
                 <i class="fa-solid ${badgeIcon}"></i>
               </div>
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-amber-100 truncate">${titleText}</p>
-                <p class="text-[11px] text-amber-200/65">${item.fechaLima}</p>
+                <p class="text-[10.5px] text-amber-200/65">${item.fechaLima}</p>
               </div>
             </div>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-200/10 border border-amber-200/20 text-amber-200/85 shrink-0">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-200/10 border border-amber-200/20 text-amber-200/90 shrink-0 text-right">
               ${item.dispositivo} · ${item.navegador}${screenTag}
             </span>
           </div>
@@ -731,6 +858,16 @@
 
     window.__advientoTracker = {
       logBoxOpen: (dayNum) => recordSilentEvent('caja_abierta', dayNum),
+      setFilter: (filterVal) => {
+        currentVisitFilter = filterVal;
+        document.querySelectorAll('.visit-filter-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === filterVal;
+          btn.className = active
+            ? 'visit-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-amber-200/25 border border-amber-200/45 text-amber-100'
+            : 'visit-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/5 border border-amber-200/15 text-amber-200/70';
+        });
+        renderSecretVisitLogs();
+      },
       openAdminModal: () => {
         isAdminInspectorOpen = true;
         if (!usingCloudDb) loadLocalFallbackLogs();
@@ -2877,6 +3014,14 @@
           await window.__advientoTracker.clearLogs();
           showToast('Registros de prueba eliminados', 'fa-check');
         }
+      });
+
+      document.querySelectorAll('.visit-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (window.__advientoTracker) {
+            window.__advientoTracker.setFilter(btn.getAttribute('data-filter'));
+          }
+        });
       });
     }
 
