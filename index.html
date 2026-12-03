@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -31,29 +32,6 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-    }
-
-    body, html {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      overscroll-behavior: none;
-      background: radial-gradient(circle at 50% 38%, #2e0d17 0%, #1a080d 46%, #0c0609 80%, #080a0e 100%);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #fdf8f2;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .font-script {
-      font-family: 'Great Vibes', cursive;
-    }
-
-    .font-serif-luxury {
-      font-family: 'Cormorant Garamond', serif;
     }
 
     html, body {
@@ -97,7 +75,7 @@
 
     /* Safe-area padding para iPhone notch y barras de navegación Android */
     .safe-header {
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding-top: max(10px, env(safe-area-inset-top));
     }
 
     .safe-footer {
@@ -244,10 +222,10 @@
   <!-- Contenedor WebGL 3D -->
   <div id="canvas-container"></div>
 
-  <!-- Encabezado Caligráfico Fijo: De Arom / Para Karina -->
+  <!-- Encabezado Caligráfico Fijo: De Arom / Para Karina + Frase al corazón -->
   <header class="safe-header fixed top-0 left-0 right-0 z-20 pointer-events-none flex flex-col items-center text-center px-3">
     <div class="inline-flex flex-col items-center">
-      <span class="font-script text-2xl sm:text-3xl md:text-[34px] metallic-script leading-none tracking-wide">
+      <span class="font-script text-[26px] sm:text-3xl md:text-[35px] metallic-script leading-none tracking-wide">
         De Arom
       </span>
       <h1 id="secret-title-trigger" class="font-script text-[42px] sm:text-5xl md:text-[58px] metallic-script leading-[0.94] -mt-0.5 pb-1 px-3 pointer-events-auto cursor-default">
@@ -255,7 +233,11 @@
       </h1>
     </div>
 
-    <p id="header-date-subtitle" class="mt-0.5 text-[9.5px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-amber-100/80 font-medium">
+    <p class="mt-0.5 max-w-md sm:max-w-xl font-serif-luxury italic text-[13px] sm:text-[15.5px] text-amber-100/90 leading-snug px-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+      “Amar también es saber soltar… pero incluso al soltar lo que se ama, el corazón jamás deja de admitir cuánto te ama.”
+    </p>
+
+    <p id="header-date-subtitle" class="mt-1 text-[9px] sm:text-[10.5px] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-amber-200/70 font-medium">
       2 DE DICIEMBRE · FALTAN 23 DÍAS PARA NAVIDAD
     </p>
   </header>
@@ -347,13 +329,13 @@
           </p>
           <div class="mt-4 pt-2.5 border-t border-amber-900/15 flex items-center justify-between px-2">
             <span class="text-[10px] uppercase tracking-[0.2em] text-rose-950/55">Para Karina</span>
-            <p class="font-script text-2xl text-rose-950">
+            <p class="font-script text-[26px] text-rose-950 leading-none">
               Arom
             </p>
           </div>
         </div>
 
-        <!-- Reproductor Analógico Cinta / Piano Íntimo -->
+        <!-- Reproductor Analógico Cinta / Piano Romántico -->
         <div class="bg-black/45 border border-amber-200/25 rounded-2xl p-3.5 flex items-center gap-3.5 shadow-inner">
           <button id="btn-play-voice" class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 via-amber-300 to-rose-300 text-rose-950 flex items-center justify-center shadow-lg shrink-0 hover:brightness-110 active:scale-95 transition-all relative">
             <span class="absolute inset-1 rounded-full border border-rose-950/25"></span>
@@ -362,8 +344,8 @@
 
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between mb-1.5">
-              <span id="voice-title-label" class="text-xs font-semibold text-amber-200 truncate">Melodía de piano para ti</span>
-              <span id="voice-duration-label" class="text-[11px] font-mono text-amber-200/70">0:12</span>
+              <span id="voice-title-label" class="text-xs font-semibold text-amber-200 truncate">Nocturno romántico para ti</span>
+              <span id="voice-duration-label" class="text-[11px] font-mono text-amber-200/70">0:20</span>
             </div>
 
             <!-- Visualizador de Ondas Analógicas -->
@@ -530,7 +512,6 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Configuración real conectada a tu proyecto Firebase (adviento-karina) para GitHub Pages
     const GITHUB_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDP13A6TbLsL_253J3yj7XZxZoIo_xR7sc",
       authDomain: "adviento-karina.firebaseapp.com",
@@ -594,7 +575,6 @@
           deviceType = 'Celular';
         }
       } else {
-        // Distinguir Laptop vs PC Escritorio según tamaño de pantalla y plataforma
         const isMac = /Macintosh/i.test(ua);
         const isLaptopScreen = maxDim > 0 && maxDim <= 1728;
         if (isMac) {
@@ -742,9 +722,7 @@
         try {
           await addDoc(logsCollectionRef, payload);
           return;
-        } catch (e) {
-          // Fallback silencioso a localStorage
-        }
+        } catch (e) {}
       }
       saveLocalFallbackLog(payload);
     }
@@ -763,7 +741,6 @@
       totalEl.textContent = String(pageEntries.length);
       if (boxesEl) boxesEl.textContent = String(boxEntries.length);
 
-      // Mapear cada dispositivo único como Equipo #1, Equipo #2 en orden de aparición
       const deviceOrderMap = new Map();
       const orderedChronological = [...cachedVisitLogs].reverse();
       orderedChronological.forEach((item) => {
@@ -907,203 +884,203 @@
     const DAYS_CONTENT = [
       {
         day: 1,
-        title: "El primer paso porque te extraño",
-        caption: "Cada día tiene un pedacito de ti",
+        title: "Veinticinco latidos hechos carta",
+        caption: "Veinticinco latidos hechos carta",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/1.jpeg",
         hopeScene: 0,
-        letter: "Karina, no quise dejar pasar este diciembre sin decirte la verdad más simple: te extraño. Armé este calendario con 25 cajitas para acompañarte cada día con un recuerdo nuestro, sin apuros, solo dejándote sentir cuánto significas para mí."
+        letter: "No hice este calendario para pedirte nada ni para apurar el reloj; lo hice porque amar también es saber soltar, pero incluso al soltar lo que se ama, mi corazón jamás deja de admitir cuánto te ama. Cada cajita guarda un suspiro de nuestra historia, el brillo de tus ojos que aún me desvela y la certeza de que haberte encontrado ha sido el milagro más dulce de mi vida."
       },
       {
         day: 2,
-        title: "Donde el tiempo se detenía",
-        caption: "Extraño esa mirada nuestra",
+        title: "El instante en que el mundo fuiste tú",
+        caption: "El instante en que el mundo fuiste tú",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/2.jpeg",
         hopeScene: 1,
-        letter: "Hoy es 2 de diciembre y esta cajita central guarda uno de mis momentos favoritos contigo. Extraño la paz que sentía cuando estábamos juntos y esa forma tan única en que hacías que todo valiera la pena."
+        letter: "Cuando vuelvo en mi mente al momento en que empezamos a caminar de la mano, siento otra vez esa emoción tibia desbordándome el pecho. Contigo descubrí que enamorarse de verdad no hace ruido: es perderse en tu mirada, sentir cómo tu voz me calmaba el mundo entero y saber que junto a ti todo tenía sentido."
       },
       {
         day: 3,
-        title: "Tu luz en mis días",
-        caption: "Nadie ilumina como tú",
+        title: "Dos universos aprendiendo a abrazarse",
+        caption: "Dos universos aprendiendo a abrazarse",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/3.jpeg",
         hopeScene: 2,
-        letter: "Desde que no estamos como antes, me doy cuenta de cuánto extraño tu energía y esa manera natural que tienes de alegrar cualquier lugar. Esta foto siempre me recuerda lo afortunado que fui a tu lado."
+        letter: "Siempre fuimos dos formas distintas de sentir: a mí me nacía buscarte muy cerca, y tú necesitabas tu propio aire para volar y ser tú misma. Aunque a veces nos costó encontrar el compás exacto, jamás dejé de admirar la mujer extraordinaria que eres, Karina. Hoy entiendo que amarte bien es amar tu libertad tanto como tu piel."
       },
       {
         day: 4,
-        title: "Lo que se quedó grabado",
-        caption: "Imposible no extrañarte",
+        title: "Ninguna sombra borra nuestra luz",
+        caption: "Ninguna sombra borra nuestra luz",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/4.jpeg",
         hopeScene: 3,
-        letter: "Hay instantes que no se borran por más días que pasen. Extraño nuestras pláticas, tus gestos y esa complicidad que solo existía entre tú y yo, Karina."
+        letter: "Sé que ambos cometimos errores y hubo días en los que nos faltó comprendernos mejor, pero ningún mal recuerdo ni ninguna tormenta podría apagar jamás la luz de todo lo hermoso que sí fuimos. Lo que mi corazón siente por ti es infinitamente más puro y más grande que cualquier tropiezo del camino."
       },
       {
         day: 5,
-        title: "Entender lo que importa",
-        caption: "Hoy te valoro mucho más",
+        title: "Tardes frente al mar contigo",
+        caption: "Tardes frente al mar contigo",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/5.jpeg",
         hopeScene: 4,
-        letter: "Echarte de menos me enseñó a mirar nuestra historia con otros ojos. Hoy entiendo muchas cosas y solo sé que daría lo que fuera por volver a construir algo bonito y sano contigo."
+        letter: "A veces cierro los ojos y vuelvo a esas tardes conversando frente al mar, cuando la brisa parecía detener las horas y bastaba mirarte para sentir que estaba en el paraíso. Qué ganas tan dulces me quedan de volver a escuchar tu voz así, serena, cercana y sin prisa, como si el tiempo fuera nuestro."
       },
       {
         day: 6,
-        title: "Un amanecer pensando en ti",
-        caption: "Siempre vuelve a salir la luz",
+        title: "Un abrazo invisible para tu alma",
+        caption: "Un abrazo invisible para tu alma",
         photoUrl: null,
-        hopeScene: 0, // Día 6: Amanecer dorado sobre montañas tranquilas
-        letter: "Cada mañana cuando empieza el día, mi primer pensamiento sigue yendo hacia ti. Deseo que estés bien, tranquila y que este amanecer te recuerde que aquí hay alguien que te extraña de verdad."
+        hopeScene: 0,
+        letter: "Hoy solo quiero envolverte en un abrazo silencioso lleno de ternura. Sé que has cargado días pesados en silencio, y aunque respeto tu espacio, mi alma enamorada siempre le pide al cielo que te cuide, te abrace y te devuelva esa paz tan luminosa en tu mirada."
       },
       {
         day: 7,
-        title: "Esa complicidad nuestra",
-        caption: "Entendernos sin decir nada",
+        title: "La magia de lo eterno a tu lado",
+        caption: "La magia de lo eterno a tu lado",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/6.jpeg",
         hopeScene: 1,
-        letter: "De todas las cosas que extraño de nosotros, esa conexión de mirarnos y saber exactamente qué pensaba el otro es la que más falta me hace hoy."
+        letter: "Lo que más extraño no son los grandes planes, sino lo mágico que se volvía cualquier segundo a tu lado: una cena tranquila, una mirada cómplice, reírnos de cualquier tontería y sentir que bastaba tenerte enfrente. Contigo los días normales sabían a eternidad."
       },
       {
         day: 8,
-        title: "Tu risa que me hace falta",
-        caption: "El sonido más bonito",
+        title: "Perdón por cuando mi ansiedad ganó",
+        caption: "Perdón por cuando mi ansiedad ganó",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/7.jpeg",
         hopeScene: 2,
-        letter: "Extraño escuchar tu risa sincera y ser parte de los motivos por los que sonríes. Ojalá hoy tengas un día luminoso, Karina."
+        letter: "Quiero pedirte perdón desde lo más profundo de mi ser por las veces en que mis ganas de estar cerca o mi ansiedad terminaron invadiendo tu espacio. Hoy lo miro con ojos mucho más serenos: amarte de verdad jamás debe pesar ni presionar, sino ser un refugio tibio al que siempre te provoque regresar."
       },
       {
         day: 9,
-        title: "Dos cafés esperando por ti",
-        caption: "Cuando quieras volver a charlar",
+        title: "Conversar con calma (y nuestras cositas)",
+        caption: "Conversar con calma (y nuestras cositas)",
         photoUrl: null,
-        hopeScene: 1, // Día 9: Dos tazas de café humeantes junto a una ventana con luces de diciembre
-        letter: "No sabes cuánto extraño sentarme frente a ti con un café caliente y perder la noción de las horas. Cuando te sientas lista, aquí tienes una mesa esperando sin preguntas difíciles, solo ganas de verte."
+        hopeScene: 1,
+        letter: "Sueño con lo hermoso que sería volver a conversar contigo poco a poco, sin reproches ni miedos, como dos almas que se tienen un cariño inmenso. Y aprovechando esta paz, quiero decirte algo con total serenidad: sé que aún tienes mi ropa y mi llave, y jamás sería una excusa para presionarte a vernos. Tuve días complicados en el trabajo cuando intentamos devolverlas, así que cuando quieras —sin apuro— podemos hablar con calma para recogerlas, o cuéntame con confianza si ya las botaste. Lo único que realmente me importa es verte bien."
       },
       {
         day: 10,
-        title: "Agradecido por cada recuerdo",
-        caption: "Lo nuestro siempre fue real",
+        title: "Dos corazones que latieron de verdad",
+        caption: "Dos corazones que latieron de verdad",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/8.jpeg",
         hopeScene: 3,
-        letter: "Miro esta foto y siento un nudo bonito en el pecho. Lo que vivimos fue tan genuino que mi corazón sigue guardando tu lugar intacto."
+        letter: "En toda historia de dos hay luces y sombras, y los dos entregamos lo que sabíamos dar en su momento. No guardo ni una sombra de rencor; al contrario, atesoro como un tesoro sagrado la dulzura de cada gesto tuyo y todo lo que me hiciste sentir cuando nuestros corazones latían al mismo compás."
       },
       {
         day: 11,
-        title: "Cuidarte aunque sea de lejos",
-        caption: "Siempre pendiente de ti",
+        title: "Ese último día no define quién soy",
+        caption: "Ese último día no define quién soy",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/9.jpeg",
         hopeScene: 4,
-        letter: "Aunque hoy estemos a distancia, no dejo de preocuparme por ti y desear que diciembre te trate con suavidad. Te extraño más de lo que imaginas."
+        letter: "Quiero pedirte disculpas desde lo más honesto de mi alma por ese último día en que me descontrolé. No fui yo; fue todo el trajín, el cansancio y lo que venía absorbiendo por dentro lo que me desbordó. Ese mal momento no define todo lo que soy ni el inmenso amor que te tengo. Hoy estoy trabajando en mí, haciendo cambios reales de fondo; sé que sanar y mejorar lleva tiempo, y me estoy tomando ese tiempo con seriedad."
       },
       {
         day: 12,
-        title: "Una luz en medio de la noche",
-        caption: "La esperanza de volver a vernos",
+        title: "Una luz encendida en tus noches",
+        caption: "Una luz encendida en tus noches",
         photoUrl: null,
-        hopeScene: 2, // Día 12: Un farol cálido iluminando un sendero nocturno con luciérnagas
-        letter: "Incluso en los días más silenciosos, sigo guardando la ilusión de que nuestros caminos vuelvan a encontrarse con más calma y más amor que antes."
+        hopeScene: 2,
+        letter: "Aunque hoy caminemos a distancia, quiero que sientas que siempre hay una luz tibia encendida velando por tu bienestar. Si algún día el mundo se vuelve pesado y necesitas simplemente hablar o que alguien te escuche con amor y sin juzgarte, aquí tienes un hogar seguro."
       },
       {
         day: 13,
-        title: "Lo mejor de mi historia",
-        caption: "Siempre fuiste tú",
+        title: "Santi, su regalo y nuestra carta navideña",
+        caption: "Santi, su regalo y nuestra carta navideña",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/10.jpeg",
         hopeScene: 0,
-        letter: "Si pongo en una balanza todo lo vivido, tú sigues siendo lo más bonito que me pasó. Extraño compartir los días contigo, Karina."
+        letter: "Cada vez que recuerdo a Santi y aquella carta navideña que hicimos juntos, me nace una ternura inmensa en el pecho. Ya tengo listo su regalo de Navidad para hacérselo llegar algún fin de semana —y ojalá puedas recibirlo—. No lo hago con la intención de ganarme a ti ni a él; lo hago simplemente porque, como siempre te dije, quiero mucho a ese niño y lo sigo queriendo porque es parte de ti. Porque amar de verdad no es solo quererte a ti, sino abrazar con el alma todo lo que forma parte de tu vida."
       },
       {
         day: 14,
-        title: "El tiempo y lo que vale la pena",
-        caption: "Lo verdadero sabe esperar",
+        title: "Respetar tus tiempos con amor sereno",
+        caption: "Respetar tus tiempos con amor sereno",
         photoUrl: null,
-        hopeScene: 3, // Día 14: Un reloj de arena dorado con pétalos flotando
-        letter: "El tiempo me ha demostrado que no eras una costumbre, sino alguien a quien quiero elegir de nuevo cada día. Sé esperar tu ritmo con paciencia y cariño."
+        hopeScene: 3,
+        letter: "Respeto profundamente tu decisión y tus tiempos. No se trata de detener mi vida ni de presionarte, sino de ir arreglando mis cosas con paciencia mientras dejo que el tiempo haga lo suyo. Si algún día volteas a mirar hacia acá, encontrarás serenidad, madurez y una sonrisa profundamente enamorada."
       },
       {
         day: 15,
-        title: "Admiración y cariño intactos",
-        caption: "Eres inolvidable",
+        title: "Todo lo que me enamora de ti",
+        caption: "Todo lo que me enamora de ti",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/11.jpeg",
         hopeScene: 1,
-        letter: "Cada detalle tuyo me recuerda por qué me enamoré de ti. Te extraño en las cosas pequeñas de todos los días y me encantaría volver a decírtelo de frente."
+        letter: "Me enamora tu esencia, tu forma auténtica de mirar la vida, tu fuerza silenciosa y esa manera tan mágica que tienes de iluminar cualquier lugar con solo entrar. Nunca quise cambiarte; siempre me fascinaste exactamente tal como eres, con cada matiz de tu alma."
       },
       {
         day: 16,
-        title: "Un lugar seguro",
-        caption: "Lo que éramos juntos",
+        title: "Extrañarte en cada suspiro tranquilo",
+        caption: "Extrañarte en cada suspiro tranquilo",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/12.jpeg",
         hopeScene: 4,
-        letter: "A tu lado siempre sentí que estaba en casa. Esa calidez tuya es lo que más extraño en este diciembre, Karina."
+        letter: "Hay canciones que suenan y llevan tatuado tu nombre, calles que me devuelven el eco de tu risa y noches en las que daría el mundo entero por preguntarte cómo estuvo tu día. Te extraño con toda el alma, Karina, pero hoy sé extrañarte bonito: respetando tu silencio y deseando tu felicidad."
       },
       {
         day: 17,
-        title: "Dos estrellas en el mismo cielo",
-        caption: "Mi deseo de diciembre",
+        title: "Bajo el mismo cielo de Lima",
+        caption: "Bajo el mismo cielo de Lima",
         photoUrl: null,
-        hopeScene: 4, // Día 17: Un cielo estrellado profundo con dos estrellas brillando juntas
-        letter: "Cuando miro el cielo de noche siempre pienso en nosotros dos. Mi único deseo es tener la oportunidad de volver a hacerte feliz y demostrarte cuánto he aprendido."
+        hopeScene: 4,
+        letter: "A veces miro el cielo de noche y pienso que, sin importar la distancia o el silencio, seguimos respirando bajo las mismas estrellas. Y me basta saber que estás bajo este mismo cielo para enviarte todo el amor que guardo en el pecho."
       },
       {
         day: 18,
-        title: "A una semana de Nochebuena",
-        caption: "Me haces mucha falta",
+        title: "Gracias por despertarme el alma",
+        caption: "Gracias por despertarme el alma",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/13.jpeg",
         hopeScene: 0,
-        letter: "Se acerca Navidad y no puedo evitar imaginar lo bonito que sería compartir estas fechas contigo. Te extraño con todo el corazón."
+        letter: "Gracias por haberme enseñado tanto sobre mí mismo. Contigo aprendí a mirar hacia adentro, a domar mis impulsos y a comprender que amar a una mujer tan valiosa como tú exige convertirse cada día en un hombre más sereno, paciente y consciente."
       },
       {
         day: 19,
-        title: "Palabras escritas desde el alma",
-        caption: "Sin máscaras ni orgullo",
+        title: "Palabras escritas a fuego lento",
+        caption: "Palabras escritas a fuego lento",
         photoUrl: null,
-        hopeScene: 5, // Día 19: Un sobre cerrado con sello de lacre oro rosa y una ramita de olivo/flores
-        letter: "Dejé el orgullo a un lado hace mucho tiempo porque tú vales infinitamente más. Cada carta de este calendario es mi forma honesta de decirte que quiero volver a intentarlo contigo."
+        hopeScene: 5,
+        letter: "Cada letra de este calendario nació en silencio, soñando con lo hermoso que sería volver a conversar contigo poco a poco, sin ataduras ni miedos, simplemente volviendo a descubrirnos desde la calma y el cariño más puro."
       },
       {
         day: 20,
-        title: "Volver a caminar a tu lado",
-        caption: "Mi mayor ilusión",
+        title: "Volver a coincidir desde la razón",
+        caption: "Volver a coincidir desde la razón",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/14.jpeg",
         hopeScene: 2,
-        letter: "Cuando veo esta foto recuerdo lo bien que nos veíamos juntos. Ojalá la vida nos regale una nueva oportunidad para escribir capítulos aún más bonitos."
+        letter: "Hoy entiendo que los impulsos pasan, pero lo que se construye con madurez permanece para siempre. Por eso, si algún día quisieras volver a intentar algo —desde la razón más que desde el impulso del corazón—, conversando despacio y paso a paso, aquí voy a estar para ti."
       },
       {
         day: 21,
-        title: "El puente hacia nosotros",
-        caption: "Siempre dispuesto a encontrarte",
+        title: "Las puertas que tú ya conoces",
+        caption: "Las puertas que tú ya conoces",
         photoUrl: null,
-        hopeScene: 6, // Día 21: Un puente de piedra iluminado al atardecer sobre agua en calma
-        letter: "Si algún día decides dar un paso hacia mí, quiero que sepas que yo ya crucé la mitad del puente esperándote con los brazos abiertos y el corazón limpio."
+        hopeScene: 6,
+        letter: "Aunque hayas guardado o botado aquella llave, tú sabes mejor que nadie que las puertas de mi corazón y de mi vida siempre van a estar abiertas para ti. Sigo aquí, creciendo en silencio y cuidando este amor tan profundo que solo tú supiste despertar."
       },
       {
         day: 22,
-        title: "Por todo lo que aún podemos vivir",
-        caption: "Te extraño hoy y siempre",
+        title: "Tu sonrisa, mi paisaje favorito",
+        caption: "Tu sonrisa, mi paisaje favorito",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/15.jpeg",
         hopeScene: 1,
-        letter: "Faltan solo tres días para Navidad y mi corazón sigue latiendo por ti, Karina. Gracias por cada sonrisa que me regalaste y por las que sueño volver a compartir contigo."
+        letter: "Si pudiera pedir un solo deseo al universo hoy, sería que nunca te falten motivos para sonreír así como sonreías cuando estábamos en paz. Tu alegría siempre será mi imagen favorita del mundo entero."
       },
       {
         day: 23,
-        title: "La víspera de Nochebuena",
-        caption: "Pensando en ti esta noche",
+        title: "Víspera de un abrazo eterno",
+        caption: "Víspera de un abrazo eterno",
         photoUrl: null,
-        hopeScene: 7, // Día 23: Luces navideñas cálidas reflejándose en la noche antes de Nochebuena
-        letter: "Mañana es Nochebuena y esta noche solo quiero enviarte un abrazo enorme a la distancia. Ojalá sientas cuánto te extraño y lo importante que eres en mi vida."
+        hopeScene: 7,
+        letter: "En esta víspera de Navidad, cuando todo invita a mirar lo que de verdad importa en la vida, quiero darte las gracias por haber marcado mi existencia para siempre. Ojalá estas fiestas abracen tu corazón y el de Santi con muchísima luz y ternura."
       },
       {
         day: 24,
-        title: "Feliz Nochebuena, mi Karina",
-        caption: "Mi mejor regalo serías tú",
+        title: "Nadie ocupará jamás tu lugar",
+        caption: "Nadie ocupará jamás tu lugar",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/16.jpeg",
         hopeScene: 3,
-        letter: "Feliz Nochebuena, Karina. En medio de todas las luces de hoy, tú sigues siendo mi deseo más sincero. Que esta noche te abrace la paz y recuerdes que aquí hay alguien que te ama y te extraña muchísimo."
+        letter: "No es una despedida, porque lo que sentí contigo no se borra con el calendario ni con el tiempo. Siempre te voy a recordar con una ternura infinita, y sé en lo más profundo de mi alma que no voy a amar a otra mujer igual que a ti."
       },
       {
         day: 25,
-        title: "Feliz Navidad · Aquí estoy para ti",
-        caption: "Siempre con el corazón abierto",
+        title: "Feliz Navidad, Karina · Siempre sigo acá",
+        caption: "Feliz Navidad, Karina · Siempre sigo acá",
         photoUrl: "https://raw.githubusercontent.com/aromq90-max/carta/refs/heads/main/17.jpeg",
         hopeScene: 4,
-        letter: "Llegamos al día 25, Karina. Cada una de estas 25 cajitas fue hecha pensando en ti, en cuánto te extraño y en las ganas que tengo de reconquistarte día a día. Feliz Navidad, con todo mi amor, Arom."
+        letter: "Feliz Navidad, Karina. Hoy solo quiero que te quedes con una certeza tranquila: respeto tu camino, sigo trabajando en ser mejor cada día y no voy a presionarte jamás. Pero mi amor va a ser para ti siempre; siempre te voy a recordar, siempre voy a estar ahí y sigo acá, listo para hablar poco a poco o volver a empezar desde la razón el día que quieras."
       }
     ];
 
@@ -1132,7 +1109,6 @@
       const idx = sceneIndex % 8;
 
       if (idx === 0) {
-        // Día 6: Amanecer dorado sobre montañas tranquilas
         const sky = ctx.createLinearGradient(0, 0, 0, 510);
         sky.addColorStop(0, '#160a18');
         sky.addColorStop(0.38, '#5a1e32');
@@ -1150,7 +1126,6 @@
         ctx.arc(340, 325, 180, 0, Math.PI * 2);
         ctx.fill();
 
-        // Montañas tranquilas en capas
         ctx.fillStyle = '#2c111b';
         ctx.beginPath();
         ctx.moveTo(0, 390);
@@ -1175,7 +1150,6 @@
         ctx.closePath();
         ctx.fill();
       } else if (idx === 1) {
-        // Día 9: Dos tazas de café humeantes junto a una ventana con luces de diciembre
         const bg = ctx.createRadialGradient(340, 210, 30, 340, 240, 440);
         bg.addColorStop(0, '#3a141e');
         bg.addColorStop(1, '#100509');
@@ -1221,7 +1195,6 @@
         ctx.stroke();
         drawHeartShape(ctx, 340, 134, 15, '#e6b280');
       } else if (idx === 2) {
-        // Día 12: Un farol cálido iluminando un sendero nocturno con luciérnagas
         const night = ctx.createLinearGradient(0, 0, 0, 510);
         night.addColorStop(0, '#070a14');
         night.addColorStop(0.65, '#190e1c');
@@ -1258,7 +1231,6 @@
         ctx.fillStyle = '#fff3d6';
         ctx.fillRect(328, 218, 24, 34);
 
-        // Luciérnagas doradas flotando alrededor del sendero
         for (let i = 0; i < 34; i++) {
           const fx = 110 + (Math.sin(i * 29.3 + dayNum) * 0.5 + 0.5) * 460;
           const fy = 120 + (Math.cos(i * 47.1 + dayNum) * 0.5 + 0.5) * 320;
@@ -1271,14 +1243,12 @@
           ctx.fill();
         }
       } else if (idx === 3) {
-        // Día 14: Un reloj de arena dorado con pétalos flotando (el tiempo y lo que vale la pena)
         const bg = ctx.createRadialGradient(340, 255, 30, 340, 255, 420);
         bg.addColorStop(0, '#2f111c');
         bg.addColorStop(1, '#100509');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, 680, 510);
 
-        // Halo cálido detrás del reloj
         const halo = ctx.createRadialGradient(340, 255, 15, 340, 255, 175);
         halo.addColorStop(0, 'rgba(246, 220, 178, 0.28)');
         halo.addColorStop(1, 'rgba(246, 220, 178, 0)');
@@ -1287,14 +1257,12 @@
         ctx.arc(340, 255, 175, 0, Math.PI * 2);
         ctx.fill();
 
-        // Bases de madera y latón del reloj de arena
         ctx.fillStyle = '#d9a45b';
         ctx.beginPath();
         ctx.roundRect(265, 118, 150, 14, 6);
         ctx.roundRect(265, 378, 150, 14, 6);
         ctx.fill();
 
-        // Cristal del reloj de arena
         ctx.strokeStyle = 'rgba(255, 244, 224, 0.72)';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1306,7 +1274,6 @@
         ctx.bezierCurveTo(348, 268, 398, 295, 398, 378);
         ctx.stroke();
 
-        // Arena dorada cayendo
         ctx.fillStyle = 'rgba(243, 208, 152, 0.78)';
         ctx.beginPath();
         ctx.moveTo(295, 376);
@@ -1321,7 +1288,6 @@
         ctx.lineTo(340, 345);
         ctx.stroke();
 
-        // Pétalos oro rosa flotando alrededor
         for (let i = 0; i < 22; i++) {
           const px = 140 + (Math.sin(i * 37.2 + dayNum) * 0.5 + 0.5) * 400;
           const py = 95 + (Math.cos(i * 23.8 + dayNum) * 0.5 + 0.5) * 320;
@@ -1335,7 +1301,6 @@
           ctx.restore();
         }
       } else if (idx === 4) {
-        // Día 17: Un cielo estrellado profundo con dos estrellas brillando juntas
         const night = ctx.createLinearGradient(0, 0, 0, 510);
         night.addColorStop(0, '#060811');
         night.addColorStop(1, '#1d0b16');
@@ -1351,7 +1316,6 @@
           ctx.fill();
         }
 
-        // Dos estrellas protagonistas brillando juntas en el centro
         const stars = [[305, 235, 36], [382, 210, 30]];
         ctx.strokeStyle = 'rgba(246, 220, 178, 0.45)';
         ctx.lineWidth = 1.5;
@@ -1370,7 +1334,6 @@
           ctx.arc(sx, sy, rad * 1.8, 0, Math.PI * 2);
           ctx.fill();
 
-          // Destello en cruz
           ctx.strokeStyle = 'rgba(255, 250, 230, 0.9)';
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -1379,14 +1342,12 @@
           ctx.stroke();
         });
       } else if (idx === 5) {
-        // Día 19: Un sobre cerrado con sello de lacre oro rosa y una ramita de olivo/flores
         const paperBg = ctx.createRadialGradient(340, 255, 40, 340, 255, 420);
         paperBg.addColorStop(0, '#2c1019');
         paperBg.addColorStop(1, '#110509');
         ctx.fillStyle = paperBg;
         ctx.fillRect(0, 0, 680, 510);
 
-        // Ramita de olivo y flores delicadas
         ctx.strokeStyle = 'rgba(226, 167, 118, 0.68)';
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -1419,7 +1380,6 @@
         ctx.lineTo(490, 165);
         ctx.stroke();
 
-        // Sello de lacre oro rosa
         ctx.fillStyle = '#d99684';
         ctx.beginPath();
         ctx.arc(340, 260, 27, 0, Math.PI * 2);
@@ -1429,7 +1389,6 @@
         ctx.stroke();
         drawHeartShape(ctx, 340, 260, 12, '#4a101d');
       } else if (idx === 6) {
-        // Día 21: Un puente de piedra iluminado al atardecer sobre agua en calma
         const sky = ctx.createLinearGradient(0, 0, 0, 510);
         sky.addColorStop(0, '#140914');
         sky.addColorStop(0.45, '#6e2636');
@@ -1446,11 +1405,9 @@
         ctx.arc(340, 265, 175, 0, Math.PI * 2);
         ctx.fill();
 
-        // Agua en calma en la mitad inferior
         ctx.fillStyle = 'rgba(22, 10, 18, 0.72)';
         ctx.fillRect(0, 340, 680, 170);
 
-        // Puente de piedra arqueado
         ctx.fillStyle = '#241216';
         ctx.beginPath();
         ctx.moveTo(95, 340);
@@ -1460,7 +1417,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Faroles cálidos sobre el puente
         [[215, 282], [340, 262], [465, 282]].forEach(([fx, fy]) => {
           const lg = ctx.createRadialGradient(fx, fy, 1, fx, fy, 26);
           lg.addColorStop(0, 'rgba(255, 245, 210, 0.95)');
@@ -1471,7 +1427,6 @@
           ctx.fill();
         });
       } else {
-        // Día 23: Luces navideñas cálidas reflejándose en la noche antes de Nochebuena
         const city = ctx.createLinearGradient(0, 0, 0, 510);
         city.addColorStop(0, '#08090f');
         city.addColorStop(0.52, '#1d0b14');
@@ -1513,7 +1468,7 @@
 
     /**
      * ============================================================================
-     * 3. MOTOR DE AUDIO ANALÓGICO (PIANO ROMÁNTICO, CAMPANILLAS Y LLUVIA SUAVE)
+     * 3. MOTOR DE AUDIO ANALÓGICO (BALADA DE PIANO ROMÁNTICA EN ARPEGIOS + LLUVIA)
      * ============================================================================
      */
     class IntimateAudioEngine {
@@ -1525,6 +1480,10 @@
         this.rainActive = false;
         this.rainNode = null;
         this.rainGain = null;
+
+        // Balada romántica de fondo en bucle continuo
+        this.ambientStarted = false;
+        this.ambientLoopTimer = null;
       }
 
       ensureCtx() {
@@ -1535,6 +1494,76 @@
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume();
         }
+      }
+
+      playSoftPianoNote(freq, duration, volume = 0.045, cutoff = 820) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        [1, 2].forEach((mult, idx) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq * mult, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(cutoff, now);
+
+          const peak = idx === 0 ? volume : volume * 0.24;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 2.3);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration * 2.35);
+        });
+      }
+
+      startGentleBackgroundMusic() {
+        this.ensureCtx();
+        if (!this.ctx || this.ambientStarted) return;
+        this.ambientStarted = true;
+
+        // Progresión romántica estilo balada nocturna (Fa mayor -> Re menor -> Si bemol mayor -> Do sus4/Do)
+        const romanticBallad = [
+          // Compás 1: Fmaj7 (dulce y nostálgico)
+          { f: 174.61, d: 0.95 }, { f: 261.63, d: 0.95 }, { f: 329.63, d: 0.95 }, { f: 349.23, d: 1.35 },
+          { f: 440.00, d: 1.15 }, { f: 392.00, d: 1.35 },
+          // Compás 2: Dm9 (tierno y profundo)
+          { f: 146.83, d: 0.95 }, { f: 220.00, d: 0.95 }, { f: 329.63, d: 0.95 }, { f: 349.23, d: 1.35 },
+          { f: 523.25, d: 1.25 }, { f: 440.00, d: 1.45 },
+          // Compás 3: Bbmaj7 (cálido y envolvente)
+          { f: 116.54, d: 0.95 }, { f: 174.61, d: 0.95 }, { f: 293.66, d: 0.95 }, { f: 349.23, d: 1.35 },
+          { f: 440.00, d: 1.15 }, { f: 392.00, d: 1.35 },
+          // Compás 4: Csus4 -> C (suspiro abierto)
+          { f: 130.81, d: 0.95 }, { f: 196.00, d: 0.95 }, { f: 293.66, d: 1.15 }, { f: 329.63, d: 1.75 },
+          { f: 261.63, d: 1.85 }
+        ];
+
+        const playCycle = () => {
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+
+          let offset = 0;
+          romanticBallad.forEach((n) => {
+            const playAt = offset;
+            setTimeout(() => {
+              if (!this.ctx || this.isPlayingVoice) return;
+              this.playSoftPianoNote(n.f, n.d, 0.042, 760);
+            }, playAt * 1000);
+            offset += n.d;
+          });
+
+          this.ambientLoopTimer = setTimeout(playCycle, (offset + 0.5) * 1000);
+        };
+
+        playCycle();
       }
 
       toggleAmbientRain() {
@@ -1581,7 +1610,7 @@
 
         const gain = this.ctx.createGain();
         gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.18, this.ctx.currentTime + 1.2);
+        gain.gain.linearRampToValueAtTime(0.16, this.ctx.currentTime + 1.2);
 
         noise.connect(filter);
         filter.connect(gain);
@@ -1598,21 +1627,12 @@
         this.ensureCtx();
         if (!this.ctx) return;
 
-        const notes = [293.66, 440.00, 554.37, 659.25, 880.00];
-        const now = this.ctx.currentTime;
+        // Arpegio cálido en Fa mayor 9 (F - C - G - A - E)
+        const notes = [174.61, 261.63, 392.00, 440.00, 659.25];
         notes.forEach((freq, i) => {
-          const t = now + i * 0.09;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.linearRampToValueAtTime(0.11, t + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(t);
-          osc.stop(t + 1.4);
+          setTimeout(() => {
+            this.playSoftPianoNote(freq, 1.4, 0.052, 920);
+          }, i * 115);
         });
       }
 
@@ -1623,13 +1643,13 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(987.77, now);
-        gain.gain.setValueAtTime(0.015, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.008, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.08);
+        osc.stop(now + 0.085);
       }
 
       playSoftLock() {
@@ -1641,7 +1661,7 @@
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(185, now);
         osc.frequency.linearRampToValueAtTime(146.83, now + 0.16);
-        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.setValueAtTime(0.05, now);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
@@ -1673,7 +1693,7 @@
           document.getElementById('voice-eq-container').classList.add('wave-active');
 
           this.htmlAudio.src = customAudioDataUrl;
-          this.htmlAudio.play();
+          this.htmlAudio.play().catch(() => this.stopVoiceOrPiano());
           this.htmlAudio.ontimeupdate = () => {
             if (this.htmlAudio.duration) {
               const pct = (this.htmlAudio.currentTime / this.htmlAudio.duration) * 100;
@@ -1691,39 +1711,26 @@
         document.getElementById('voice-play-icon').className = 'fa-solid fa-pause text-sm';
         document.getElementById('voice-eq-container').classList.add('wave-active');
 
-        const pianoPhrase = [
-          { f: 293.66, d: 0.48 }, { f: 369.99, d: 0.48 }, { f: 440.00, d: 0.48 }, { f: 587.33, d: 0.65 },
-          { f: 554.37, d: 0.52 }, { f: 440.00, d: 0.52 }, { f: 369.99, d: 0.78 },
-          { f: 246.94, d: 0.48 }, { f: 369.99, d: 0.48 }, { f: 493.88, d: 0.48 }, { f: 554.37, d: 0.65 },
-          { f: 440.00, d: 0.52 }, { f: 392.00, d: 0.52 }, { f: 369.99, d: 1.05 }
+        // Melodía romántica cantabile con bajo armónico suave para acompañar cada carta
+        const intimateRomance = [
+          { f: 349.23, bass: 174.61, d: 0.85 }, { f: 440.00, bass: null, d: 0.75 }, { f: 523.25, bass: 261.63, d: 1.05 },
+          { f: 587.33, bass: null, d: 0.85 }, { f: 523.25, bass: 146.83, d: 1.15 }, { f: 440.00, bass: null, d: 0.95 },
+          { f: 392.00, bass: 116.54, d: 1.15 }, { f: 440.00, bass: null, d: 0.75 }, { f: 523.25, bass: 174.61, d: 1.05 },
+          { f: 659.25, bass: null, d: 0.95 }, { f: 587.33, bass: 130.81, d: 1.15 }, { f: 523.25, bass: null, d: 0.95 },
+          { f: 440.00, bass: 174.61, d: 1.55 }
         ];
 
         let offset = 0;
-        const totalDur = pianoPhrase.reduce((acc, n) => acc + n.d, 0);
+        const totalDur = intimateRomance.reduce((acc, n) => acc + n.d, 0);
 
-        pianoPhrase.forEach((n) => {
+        intimateRomance.forEach((n) => {
           const currentOffset = offset;
           const tid = setTimeout(() => {
             if (!this.isPlayingVoice) return;
-            const now = this.ctx.currentTime;
-
-            [1, 2].forEach((harmonic, hIdx) => {
-              const osc = this.ctx.createOscillator();
-              const gain = this.ctx.createGain();
-              osc.type = hIdx === 0 ? 'sine' : 'triangle';
-              osc.frequency.setValueAtTime(n.f * harmonic, now);
-
-              const peak = hIdx === 0 ? 0.11 : 0.025;
-              gain.gain.setValueAtTime(0.001, now);
-              gain.gain.linearRampToValueAtTime(peak, now + 0.025);
-              gain.gain.exponentialRampToValueAtTime(0.0001, now + n.d * 1.9);
-
-              osc.connect(gain);
-              gain.connect(this.ctx.destination);
-              osc.start(now);
-              osc.stop(now + n.d * 1.95);
-            });
-
+            this.playSoftPianoNote(n.f, n.d * 1.15, 0.062, 920);
+            if (n.bass) {
+              this.playSoftPianoNote(n.bass, n.d * 1.6, 0.042, 620);
+            }
             const pct = Math.min(100, (currentOffset / totalDur) * 100);
             document.getElementById('voice-progress-bar').style.width = `${pct}%`;
           }, currentOffset * 1000);
@@ -1732,7 +1739,7 @@
           offset += n.d;
         });
 
-        const endTid = setTimeout(() => this.stopVoiceOrPiano(), (totalDur + 0.8) * 1000);
+        const endTid = setTimeout(() => this.stopVoiceOrPiano(), (totalDur + 1.1) * 1000);
         this.melodyTimers.push(endTid);
       }
     }
@@ -1846,7 +1853,7 @@
       bctx.fillRect(0, 0, W, H);
 
       switch (styleIndex % 8) {
-        case 0: // Terciopelo burdeos profundo con filigrana oro rosa
+        case 0:
           ctx.fillStyle = '#470f1c';
           ctx.fillRect(0, 0, W, H);
           ctx.strokeStyle = 'rgba(232, 185, 130, 0.42)';
@@ -1859,7 +1866,7 @@
           }
           break;
 
-        case 1: // Rayas diagonales champagne satinado y carmesí
+        case 1:
           ctx.fillStyle = '#f8efe2';
           ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#85192f';
@@ -1878,7 +1885,7 @@
           }
           break;
 
-        case 2: // Papel algodón marfil con micro-corazones en relieve dorado
+        case 2:
           ctx.fillStyle = '#f3e5d2';
           ctx.fillRect(0, 0, W, H);
           for (let x = 28; x < W; x += 50) {
@@ -1891,7 +1898,7 @@
           }
           break;
 
-        case 3: // Tartán artesanal burdeos y verde bosque
+        case 3:
           ctx.fillStyle = '#581322';
           ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = 'rgba(16, 54, 41, 0.58)';
@@ -1904,7 +1911,7 @@
           }
           break;
 
-        case 4: // Verde bosque profundo con estrellas foil doradas
+        case 4:
           ctx.fillStyle = '#113629';
           ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#ebd09e';
@@ -1918,7 +1925,7 @@
           }
           break;
 
-        case 5: // Kraft artesanal con textura de fibra
+        case 5:
           ctx.fillStyle = '#d9b58b';
           ctx.fillRect(0, 0, W, H);
           for (let i = 0; i < 650; i++) {
@@ -1931,7 +1938,7 @@
           }
           break;
 
-        case 6: // Carmesí aterciopelado con destellos estelares
+        case 6:
           ctx.fillStyle = '#75192d';
           ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = 'rgba(252, 242, 226, 0.6)';
@@ -1942,7 +1949,7 @@
           }
           break;
 
-        case 7: // Edición Navidad #25 con doble marco foil dorado
+        case 7:
           ctx.fillStyle = '#3a0b16';
           ctx.fillRect(0, 0, W, H);
           ctx.strokeStyle = '#f6dcb2';
@@ -1954,7 +1961,6 @@
           break;
       }
 
-      // Medallón crema con estampado foil dorado
       if (dayNum !== null) {
         const cx = W / 2;
         const cy = H / 2;
@@ -2016,7 +2022,6 @@
     let pointerDownPos = { x: 0, y: 0 };
     let pointerDownTime = 0;
     let isMultiTouchGesture = false;
-    const activeTouchPointers = new Set();
 
     function buildProceduralStudioEnvironment() {
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -2067,7 +2072,6 @@
 
       buildProceduralStudioEnvironment();
 
-      // OrbitControls para rotación con 1 dedo y zoom con 2 dedos (pellizco)
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.075;
@@ -2087,7 +2091,6 @@
       raycaster = new THREE.Raycaster();
       pointerVec = new THREE.Vector2();
 
-      // Iluminación de estudio
       const hemiLight = new THREE.HemisphereLight(0xfff0df, 0x240a11, 0.56);
       scene.add(hemiLight);
 
@@ -2123,32 +2126,26 @@
       const h = window.innerHeight;
       const aspect = w / h;
 
-      // Encuadre responsivo: ajusta distancia, FOV y target vertical en pantallas estrechas (< 480px)
-      // y en móviles apaisados (max-height: 450px) para centrar la bandeja completa
       let fov = 40;
       let dist = 10.6;
-      let targetY = -0.35;
+      let targetY = -0.45;
 
       if (h <= 450 && aspect > 1.2) {
-        // Móvil en horizontal (landscape)
         fov = 44;
         dist = 13.8;
-        targetY = -0.30;
+        targetY = -0.35;
       } else if (w < 380 || aspect < 0.56) {
-        // Móviles muy estrechos (360px - 379px portrait)
         fov = 46;
-        dist = 18.2;
-        targetY = -0.22;
+        dist = 18.6;
+        targetY = -0.35;
       } else if (w < 480 || aspect < 0.78) {
-        // Móviles estándar portrait (380px - 479px)
         fov = 44;
-        dist = 16.0;
-        targetY = -0.26;
+        dist = 16.4;
+        targetY = -0.38;
       } else if (aspect < 1.15) {
-        // Tablets / phablets
         fov = 42;
-        dist = 12.8;
-        targetY = -0.32;
+        dist = 13.0;
+        targetY = -0.40;
       }
 
       camera.fov = fov;
@@ -2167,7 +2164,6 @@
     function createSculptedSatinBow(ribbonMat, sealMat) {
       const bowGroup = new THREE.Group();
 
-      // Nudo central del moño de satén
       const knot = new THREE.Mesh(
         new THREE.SphereGeometry(0.11, 20, 20),
         ribbonMat
@@ -2176,7 +2172,6 @@
       knot.position.y = 0.05;
       bowGroup.add(knot);
 
-      // Dos lazos laterales esculpidos en 3D
       const loopGeo = new THREE.TorusGeometry(0.16, 0.055, 16, 32);
       const leftLoop = new THREE.Mesh(loopGeo, ribbonMat);
       leftLoop.position.set(-0.14, 0.07, 0);
@@ -2190,7 +2185,6 @@
       rightLoop.scale.set(1.1, 0.65, 1.3);
       bowGroup.add(rightLoop);
 
-      // Sello de lacre dorado central
       const seal = new THREE.Mesh(
         new THREE.CylinderGeometry(0.1, 0.105, 0.04, 24),
         sealMat
@@ -2416,7 +2410,6 @@
       dctx.fillRect(0, 0, 32, 32);
       const dotTex = new THREE.CanvasTexture(dotCanvas);
 
-      // Halo circular orbital de polvo dorado alrededor del estuche
       const count = 340;
       const pos = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
@@ -2439,7 +2432,6 @@
       goldDustParticles = new THREE.Points(geo, mat);
       scene.add(goldDustParticles);
 
-      // Destellos oro rosa flotantes
       const roseCount = 120;
       const rosePos = new Float32Array(roseCount * 3);
       for (let i = 0; i < roseCount; i++) {
@@ -2463,7 +2455,6 @@
       roseSparkleParticles = new THREE.Points(roseGeo, roseMat);
       scene.add(roseSparkleParticles);
 
-      // Partículas ascendentes que brotan de la caja al abrirse
       const sparkCount = 65;
       const sparkPos = new Float32Array(sparkCount * 3);
       for (let i = 0; i < sparkCount; i++) {
@@ -2497,16 +2488,15 @@
     }
 
     function bindCanvasEvents(dom) {
-      // Desbloquear Web Audio API en el primer toque o clic en iOS/Android
-      const unlockMobileAudio = () => {
+      const unlockAndStartMusic = () => {
         audioFX.ensureCtx();
-        window.removeEventListener('touchstart', unlockMobileAudio);
-        window.removeEventListener('pointerdown', unlockMobileAudio);
+        audioFX.startGentleBackgroundMusic();
+        window.removeEventListener('touchstart', unlockAndStartMusic);
+        window.removeEventListener('pointerdown', unlockAndStartMusic);
       };
-      window.addEventListener('touchstart', unlockMobileAudio, { passive: true });
-      window.addEventListener('pointerdown', unlockMobileAudio, { passive: true });
+      window.addEventListener('touchstart', unlockAndStartMusic, { passive: true });
+      window.addEventListener('pointerdown', unlockAndStartMusic, { passive: true });
 
-      // Detección de gestos multitáctiles (pellizco) para evitar abrir cajas al hacer zoom
       dom.addEventListener('touchstart', (e) => {
         if (e.touches.length > 1) {
           isMultiTouchGesture = true;
@@ -2544,7 +2534,6 @@
         }
         const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
         const elapsed = performance.now() - pointerDownTime;
-        // Solo abre si fue un toque intencional (movimiento < 10px y duración < 380ms)
         if (dist < 10 && elapsed < 380 && focusedOpeningDay === null) {
           updatePointerNormalized(e.clientX, e.clientY);
           onTrayClick();
@@ -2566,6 +2555,8 @@
     }
 
     function triggerBoxOpening(dayNum) {
+      audioFX.startGentleBackgroundMusic();
+
       if (!isBoxAvailable(dayNum)) {
         audioFX.playSoftLock();
         showToast(`La cajita #${dayNum} se abrirá el ${dayNum} de diciembre.`, 'fa-lock');
@@ -2574,7 +2565,6 @@
         return;
       }
 
-      // Acto 1: Acercamiento cinematográfico + levitación de la caja hacia el frente
       focusedOpeningDay = dayNum;
       if (controls) controls.enabled = false;
       audioFX.playLuxuryOpenChord();
@@ -2585,12 +2575,10 @@
         refreshBoxLidTexture(dayNum);
       }
 
-      // Registro silencioso en la nube de la cajita abierta
       if (window.__advientoTracker && typeof window.__advientoTracker.logBoxOpen === 'function') {
         window.__advientoTracker.logBoxOpen(dayNum);
       }
 
-      // Acto 3: Despliegue del modal tras apreciar la apertura 3D
       setTimeout(() => {
         if (focusedOpeningDay === dayNum) {
           openSurpriseCardModal(dayNum);
@@ -2618,8 +2606,7 @@
         controls.update();
       }
 
-      // Respiración sutil del estuche
-      trayGroup.position.y = -0.45 + Math.sin(t * 1.1) * 0.022;
+      trayGroup.position.y = -0.52 + Math.sin(t * 1.1) * 0.022;
       const anyModalOpen = document.getElementById('surprise-modal').classList.contains('active') ||
                            document.getElementById('secret-visits-modal').classList.contains('active');
       const hitDay = (!anyModalOpen && focusedOpeningDay === null) ? raycastGiftBox() : null;
@@ -2631,7 +2618,6 @@
 
       let maxFocusLerp = 0;
 
-      // Dirección hacia la cámara para que la caja levite siempre hacia el espectador sin importar la rotación orbital
       const camDir = new THREE.Vector3();
       camera.getWorldDirection(camDir);
       const frontTargetWorld = camera.position.clone().addScaledVector(camDir, 4.9);
@@ -2647,11 +2633,9 @@
         ent.focusLerp += ((isFocus ? 1 : 0) - ent.focusLerp) * 0.085;
         if (ent.focusLerp > maxFocusLerp) maxFocusLerp = ent.focusLerp;
 
-        // Brillo cálido en hover
         ent.bodyMat.emissiveIntensity = ent.hoverLerp * 0.45 + ent.focusLerp * 0.35;
         ent.topLidMat.emissiveIntensity = ent.hoverLerp * 0.45 + ent.focusLerp * 0.35;
 
-        // Acto 1: Levitación hacia el frente
         const tx = THREE.MathUtils.lerp(ent.basePos.x, frontTargetLocal.x, ent.focusLerp);
         const ty = THREE.MathUtils.lerp(ent.basePos.y + ent.hoverLerp * 0.16, frontTargetLocal.y, ent.focusLerp);
         const tz = THREE.MathUtils.lerp(ent.basePos.z, frontTargetLocal.z, ent.focusLerp);
@@ -2663,7 +2647,6 @@
         ent.group.rotation.y = ent.focusLerp * (0.22 + Math.sin(t * 2.1) * 0.04);
         ent.group.rotation.x = ent.focusLerp * 0.24;
 
-        // Acto 2: Apertura/giro de tapa independiente y sobre asomándose
         const baseLidY = 0.56 / 2 + 0.14 / 2;
         const lidPhase = Math.max(0, (ent.focusLerp - 0.18) / 0.82);
         ent.lidMesh.position.y = baseLidY + lidPhase * 1.05;
@@ -2767,12 +2750,19 @@
       photoEl.classList.add('polaroid-developing');
 
       document.getElementById('voice-title-label').textContent =
-        data.voice ? 'Nota de voz de Arom' : 'Melodía de piano para ti';
-      document.getElementById('voice-duration-label').textContent = data.voice ? 'Voz' : '0:12';
+        data.voice ? 'Nota de voz de Arom' : 'Nocturno romántico para ti';
+      document.getElementById('voice-duration-label').textContent = data.voice ? 'Voz' : '0:20';
 
       document.getElementById('surprise-view-pane').classList.remove('hidden');
       document.getElementById('surprise-edit-pane').classList.add('hidden');
       document.getElementById('surprise-modal').classList.add('active');
+
+      audioFX.stopVoiceOrPiano();
+      setTimeout(() => {
+        if (activeDayModal === dayNum) {
+          audioFX.playVoiceOrPiano(data.voice);
+        }
+      }, 250);
     }
 
     function closeSurpriseCardModal() {
@@ -2793,7 +2783,6 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
     }
 
-    // Grabadora de Nota de Voz
     let mediaRecorder = null;
     let recordedChunks = [];
     let pendingVoiceDataUrl = undefined;
@@ -2964,7 +2953,6 @@
         showToast('¡Cambios guardados en esta cajita!', 'fa-heart');
       });
 
-      // Activador secreto para Arom: 5 toques rápidos sobre "Para Karina" (táctil o clic) o Ctrl+Shift+L
       let secretTapCount = 0;
       let secretTapResetTimer = null;
       let lastSecretTapTs = 0;
@@ -3039,3 +3027,4 @@
   </script>
 </body>
 </html>
+```
